@@ -64,6 +64,16 @@ jobs:
 | `skip_update` | `false` | Skip image tag update step. |
 | `skip_sync` | `false` | Skip ArgoCD sync step. |
 | `skip_status_check` | `false` | Skip rollout status check. |
+| `publish_helm_chart_update` | `false` | Publish an ArgoCD Application and values override to a GitOps repository instead of running the direct ArgoCD sync flow. |
+| `argocd_repository` | `` | GitHub repository that stores ArgoCD applications, for example `pipery-dev/pipery-argocd`. |
+| `argocd_repository_branch` | `main` | Branch to update in the ArgoCD repository. |
+| `argocd_repository_token` | `` | Token with write access to the ArgoCD repository. |
+| `app_name` | current repo name | ArgoCD application name. |
+| `app_namespace` | `default` | Kubernetes namespace for the deployed application. |
+| `chart_repo_url` | current GitHub repo URL | Git URL containing the Helm chart. |
+| `chart_path` | `charts/<app_name>` | Path to the Helm chart inside `chart_repo_url`. |
+| `chart_target_revision` | `${{ github.ref_name }}` | Git revision ArgoCD should use for the chart. |
+| `image_repository` | `ghcr.io/${{ github.repository }}` | Container image repository to write into the values override. |
 
 ## Usage Examples
 
@@ -148,6 +158,24 @@ jobs:
     image_tag: v${{ github.ref_name }}
     argocd_token: ${{ secrets.ARGOCD_TOKEN }}
 ```
+
+### Example 7: Publish a Helm chart update to a GitOps repository
+
+```yaml
+- uses: pipery-dev/pipery-argocd-cd@main
+  with:
+    publish_helm_chart_update: "true"
+    argocd_repository: pipery-dev/pipery-argocd
+    argocd_repository_token: ${{ secrets.PIPERY_ARGOCD_TOKEN }}
+    app_name: pipery-release-bot
+    app_namespace: pipery
+    chart_path: charts/pipery-release-bot
+    chart_target_revision: ${{ github.ref_name }}
+    image_repository: ghcr.io/${{ github.repository }}
+    image_tag: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+```
+
+This mode writes `applications/<app_name>/application.yaml` and `applications/<app_name>/values.yaml` into the ArgoCD repository, then commits and pushes only when the rendered files changed.
 
 ## GitLab CI
 

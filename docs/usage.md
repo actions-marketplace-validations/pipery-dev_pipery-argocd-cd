@@ -39,3 +39,26 @@ jobs:
           skip_status_check: false
           log_file: pipery.jsonl
 ```
+
+## Publish Helm chart updates to a GitOps repository
+
+Set `publish_helm_chart_update` to write an ArgoCD Application and image tag values override into a separate repository such as `pipery-dev/pipery-argocd`.
+
+```yaml
+- uses: pipery-dev/pipery-argocd-cd@main
+  with:
+    publish_helm_chart_update: "true"
+    argocd_repository: pipery-dev/pipery-argocd
+    argocd_repository_token: ${{ secrets.PIPERY_ARGOCD_TOKEN }}
+    app_name: pipery-deploy-bot
+    app_namespace: pipery
+    chart_path: charts/pipery-deploy-bot
+    chart_target_revision: ${{ github.ref_name }}
+    image_repository: ghcr.io/${{ github.repository }}
+    image_tag: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+```
+
+The action updates:
+
+- `applications/<app_name>/application.yaml`
+- `applications/<app_name>/values.yaml`

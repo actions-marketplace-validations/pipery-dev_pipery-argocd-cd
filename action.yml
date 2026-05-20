@@ -57,21 +57,89 @@ inputs:
     description: 'Path to write the JSONL log file.'
     required: false
     default: 'pipery.jsonl'
+  publish_helm_chart_update:
+    description: 'Publish an ArgoCD Application and values override to a GitOps repository.'
+    required: false
+    default: 'false'
+  argocd_repository:
+    description: 'GitHub repository that stores ArgoCD applications, for example pipery-dev/pipery-argocd.'
+    required: false
+    default: ''
+  argocd_repository_branch:
+    description: 'Branch to update in the ArgoCD repository.'
+    required: false
+    default: 'main'
+  argocd_repository_token:
+    description: 'Token with write access to the ArgoCD repository.'
+    required: false
+    default: ''
+  app_name:
+    description: 'ArgoCD application name. Defaults to the current repository name.'
+    required: false
+    default: ''
+  app_namespace:
+    description: 'Kubernetes namespace for the deployed application.'
+    required: false
+    default: 'default'
+  chart_repo_url:
+    description: 'Git URL containing the Helm chart. Defaults to the current GitHub repository.'
+    required: false
+    default: ''
+  chart_path:
+    description: 'Path to the Helm chart inside chart_repo_url.'
+    required: false
+    default: ''
+  chart_target_revision:
+    description: 'Git revision ArgoCD should use for the chart. Defaults to github.ref_name.'
+    required: false
+    default: ''
+  image_repository:
+    description: 'Container image repository to write into the values override.'
+    required: false
+    default: ''
+  commit_user_name:
+    description: 'Git user name for ArgoCD repository commits.'
+    required: false
+    default: 'pipery-argocd-cd'
+  commit_user_email:
+    description: 'Git user email for ArgoCD repository commits.'
+    required: false
+    default: 'pipery-argocd-cd@users.noreply.github.com'
 runs:
   using: composite
   steps:
-    - id: main
+    - name: Run Pipery ArgoCD CD
       shell: bash
+      env:
+        INPUT_PROJECT_PATH: ${{ inputs.project_path }}
+        INPUT_CONFIG_FILE: ${{ inputs.config_file }}
+        INPUT_ARGOCD_SERVER: ${{ inputs.argocd_server }}
+        INPUT_ARGOCD_APP: ${{ inputs.argocd_app }}
+        INPUT_ARGOCD_TOKEN: ${{ inputs.argocd_token }}
+        INPUT_IMAGE_NAME: ${{ inputs.image_name }}
+        INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
+        INPUT_SYNC_TIMEOUT: ${{ inputs.sync_timeout }}
+        INPUT_PRUNE: ${{ inputs.prune }}
+        INPUT_FORCE: ${{ inputs.force }}
+        INPUT_SKIP_UPDATE: ${{ inputs.skip_update }}
+        INPUT_SKIP_SYNC: ${{ inputs.skip_sync }}
+        INPUT_SKIP_STATUS_CHECK: ${{ inputs.skip_status_check }}
+        INPUT_LOG_FILE: ${{ inputs.log_file }}
+        INPUT_PUBLISH_HELM_CHART_UPDATE: ${{ inputs.publish_helm_chart_update }}
+        INPUT_ARGOCD_REPOSITORY: ${{ inputs.argocd_repository }}
+        INPUT_ARGOCD_REPOSITORY_BRANCH: ${{ inputs.argocd_repository_branch }}
+        INPUT_ARGOCD_REPOSITORY_TOKEN: ${{ inputs.argocd_repository_token }}
+        INPUT_APP_NAME: ${{ inputs.app_name }}
+        INPUT_APP_NAMESPACE: ${{ inputs.app_namespace }}
+        INPUT_CHART_REPO_URL: ${{ inputs.chart_repo_url }}
+        INPUT_CHART_PATH: ${{ inputs.chart_path }}
+        INPUT_CHART_TARGET_REVISION: ${{ inputs.chart_target_revision }}
+        INPUT_IMAGE_REPOSITORY: ${{ inputs.image_repository }}
+        INPUT_COMMIT_USER_NAME: ${{ inputs.commit_user_name }}
+        INPUT_COMMIT_USER_EMAIL: ${{ inputs.commit_user_email }}
       run: |
         set -euo pipefail
-        project_path="${INPUT_PROJECT_PATH:-${PIPERY_TEST_PROJECT_PATH:-.}}"
-        log_path="${PIPERY_LOG_PATH:-pipery.jsonl}"
-        if [ ! -d "$project_path" ]; then
-          echo "Expected project path to exist: $project_path" >&2
-          exit 1
-        fi
-        printf '{"event":"build","status":"success","project_path":"%s"}\n' "$project_path" > "$log_path"
-        echo "Implement your action logic here for $project_path."
+        bash "${GITHUB_ACTION_PATH}/src/main.sh"
 branding:
   icon: package
   color: blue

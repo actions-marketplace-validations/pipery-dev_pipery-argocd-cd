@@ -16,30 +16,37 @@ fi
 mkdir -p "$(dirname "$LOG")"
 
 # Step: read config
-"$SCRIPT_DIR/read-config.sh"
+bash "$SCRIPT_DIR/read-config.sh"
+
+if [ "${INPUT_PUBLISH_HELM_CHART_UPDATE:-false}" = "true" ]; then
+  bash "$SCRIPT_DIR/step-publish-helm-update.sh"
+  printf '{"event":"deploy","status":"success","target":"argocd-repository","mode":"helm-chart-update"}\n' >> "${LOG}"
+  echo "[pipery-argocd-cd] ArgoCD Helm chart update published."
+  exit 0
+fi
 
 # Step: update image tag
 if [ "${INPUT_SKIP_UPDATE:-false}" != "true" ]; then
-  "$SCRIPT_DIR/step-update.sh"
+  bash "$SCRIPT_DIR/step-update.sh"
 else
   echo "[pipery-argocd-cd] Skipping image tag update step."
 fi
 
 # Step: sync application
 if [ "${INPUT_SKIP_SYNC:-false}" != "true" ]; then
-  "$SCRIPT_DIR/step-sync.sh"
+  bash "$SCRIPT_DIR/step-sync.sh"
 else
   echo "[pipery-argocd-cd] Skipping sync step."
 fi
 
 # Step: status check
 if [ "${INPUT_SKIP_STATUS_CHECK:-false}" != "true" ]; then
-  "$SCRIPT_DIR/step-status.sh"
+  bash "$SCRIPT_DIR/step-status.sh"
 else
   echo "[pipery-argocd-cd] Skipping status check step."
 fi
 
 # Final success log entry (always written)
-printf '{"event":"deploy","status":"success","target":"argocd","mode":"cd"}\n' >> "${INPUT_LOG_FILE:-pipery.jsonl}"
+printf '{"event":"deploy","status":"success","target":"argocd","mode":"cd"}\n' >> "${LOG}"
 
 echo "[pipery-argocd-cd] CD pipeline completed for: ${PROJECT_PATH}"

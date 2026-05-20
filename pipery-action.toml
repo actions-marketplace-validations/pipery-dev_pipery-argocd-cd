@@ -99,6 +99,78 @@ description = "Path to write the JSONL log file."
 required = false
 default = "pipery.jsonl"
 
+[[inputs]]
+name = "publish_helm_chart_update"
+description = "Publish an ArgoCD Application and values override to a GitOps repository."
+required = false
+default = "false"
+
+[[inputs]]
+name = "argocd_repository"
+description = "GitHub repository that stores ArgoCD applications, for example pipery-dev/pipery-argocd."
+required = false
+default = ""
+
+[[inputs]]
+name = "argocd_repository_branch"
+description = "Branch to update in the ArgoCD repository."
+required = false
+default = "main"
+
+[[inputs]]
+name = "argocd_repository_token"
+description = "Token with write access to the ArgoCD repository."
+required = false
+default = ""
+
+[[inputs]]
+name = "app_name"
+description = "ArgoCD application name. Defaults to the current repository name."
+required = false
+default = ""
+
+[[inputs]]
+name = "app_namespace"
+description = "Kubernetes namespace for the deployed application."
+required = false
+default = "default"
+
+[[inputs]]
+name = "chart_repo_url"
+description = "Git URL containing the Helm chart. Defaults to the current GitHub repository."
+required = false
+default = ""
+
+[[inputs]]
+name = "chart_path"
+description = "Path to the Helm chart inside chart_repo_url."
+required = false
+default = ""
+
+[[inputs]]
+name = "chart_target_revision"
+description = "Git revision ArgoCD should use for the chart. Defaults to github.ref_name."
+required = false
+default = ""
+
+[[inputs]]
+name = "image_repository"
+description = "Container image repository to write into the values override."
+required = false
+default = ""
+
+[[inputs]]
+name = "commit_user_name"
+description = "Git user name for ArgoCD repository commits."
+required = false
+default = "pipery-argocd-cd"
+
+[[inputs]]
+name = "commit_user_email"
+description = "Git user email for ArgoCD repository commits."
+required = false
+default = "pipery-argocd-cd@users.noreply.github.com"
+
 [[test_log_required_fields]]
 name = "event"
 value = "deploy"
