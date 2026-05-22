@@ -126,7 +126,21 @@ if git diff --cached --quiet; then
 fi
 
 git commit -m "Update ${app_name} ArgoCD release to ${chart_target_revision}"
-git push origin "HEAD:${repository_branch}"
+
+for attempt in 1 2 3; do
+  if git push origin "HEAD:${repository_branch}"; then
+    break
+  fi
+
+  if [ "${attempt}" -eq 3 ]; then
+    echo "[pipery-argocd-cd] ERROR: failed to push ${repository} after ${attempt} attempts." >&2
+    exit 1
+  fi
+
+  echo "[pipery-argocd-cd] Push rejected; rebasing on ${repository_branch} before retry ${attempt}."
+  git fetch origin "${repository_branch}"
+  git rebase "origin/${repository_branch}"
+done
 
 printf '{"event":"argocd_repository_update","status":"success","repository":"%s","app":"%s","revision":"%s","image_tag":"%s"}\n' "${repository}" "${app_name}" "${chart_target_revision}" "${image_tag}" >> "${log_path}"
 echo "[pipery-argocd-cd] Published ${app_name} ArgoCD files to ${repository}."
