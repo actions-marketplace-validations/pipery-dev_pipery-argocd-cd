@@ -6,7 +6,7 @@ marketplace_category = "continuous-integration"
 author = "pipery-dev"
 action_type = "composite"
 default_branch = "main"
-version = "1.0.2"
+version = "1.0.3"
 repository_visibility = "public"
 icon = ""
 test_command = ""
@@ -169,6 +169,12 @@ default = ""
 [[inputs]]
 name = "helm_values"
 description = "Additional Helm values YAML to append to the generated ArgoCD values override."
+required = false
+default = ""
+
+[[inputs]]
+name = "deploy_values_path"
+description = "Path to a Helm values YAML file to append to the generated ArgoCD values override."
 required = false
 default = ""
 

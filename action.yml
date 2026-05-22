@@ -105,6 +105,10 @@ inputs:
     description: 'Additional Helm values YAML to append to the generated ArgoCD values override.'
     required: false
     default: ''
+  deploy_values_path:
+    description: 'Path to a Helm values YAML file to append to the generated ArgoCD values override.'
+    required: false
+    default: ''
   commit_user_name:
     description: 'Git user name for ArgoCD repository commits.'
     required: false
@@ -156,6 +160,7 @@ runs:
         INPUT_CHART_TARGET_REVISION: ${{ inputs.chart_target_revision }}
         INPUT_IMAGE_REPOSITORY: ${{ inputs.image_repository }}
         INPUT_HELM_VALUES: ${{ inputs.helm_values }}
+        INPUT_DEPLOY_VALUES_PATH: ${{ inputs.deploy_values_path }}
         INPUT_COMMIT_USER_NAME: ${{ inputs.commit_user_name }}
         INPUT_COMMIT_USER_EMAIL: ${{ inputs.commit_user_email }}
       run: |

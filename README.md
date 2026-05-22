@@ -7,7 +7,7 @@ CD pipeline for ArgoCD: update image tag → sync application → wait for Argo 
 - Owner: `pipery-dev`
 - Repository: `pipery-argocd-cd`
 - Marketplace category: `continuous-integration`
-- Current version: `1.0.2`
+- Current version: `1.0.3`
 
 ## Usage
 
@@ -46,6 +46,8 @@ jobs:
           chart_path: 
           chart_target_revision: 
           image_repository: 
+          helm_values: 
+          deploy_values_path: 
           commit_user_name: pipery-argocd-cd
           commit_user_email: pipery-argocd-cd@users.noreply.github.com
 ```
@@ -80,6 +82,7 @@ jobs:
 | `chart_target_revision` | no | `` | Git revision ArgoCD should use for the chart. Defaults to github.ref_name. |
 | `image_repository` | no | `` | Container image repository to write into the values override. |
 | `helm_values` | no | `` | Additional Helm values YAML to append to the generated ArgoCD values override. |
+| `deploy_values_path` | no | `` | Path to a Helm values YAML file to append to the generated ArgoCD values override. |
 | `commit_user_name` | no | `pipery-argocd-cd` | Git user name for ArgoCD repository commits. |
 | `commit_user_email` | no | `pipery-argocd-cd@users.noreply.github.com` | Git user email for ArgoCD repository commits. |
 

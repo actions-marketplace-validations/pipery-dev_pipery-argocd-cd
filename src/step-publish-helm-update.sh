@@ -35,6 +35,7 @@ chart_repo_url="${INPUT_CHART_REPO_URL:-https://github.com/${github_repository}.
 chart_target_revision="${INPUT_CHART_TARGET_REVISION:-${GITHUB_REF_NAME:-main}}"
 image_repository="${INPUT_IMAGE_REPOSITORY:-ghcr.io/${github_repository}}"
 image_tag="${INPUT_IMAGE_TAG:-${GITHUB_SHA:-latest}}"
+deploy_values_path="${INPUT_DEPLOY_VALUES_PATH:-}"
 
 if [ -z "${app_name}" ]; then
   echo "[pipery-argocd-cd] ERROR: app_name is required when GITHUB_REPOSITORY is not available." >&2
@@ -57,6 +58,17 @@ fi
 
 if [ "${GITHUB_REF_TYPE:-}" = "tag" ] && [ -n "${GITHUB_REF_NAME:-}" ]; then
   image_tag="${GITHUB_REF_NAME}"
+fi
+
+if [ -n "${deploy_values_path}" ]; then
+  if [[ "${deploy_values_path}" != /* ]]; then
+    deploy_values_path="${workspace}/${deploy_values_path}"
+  fi
+
+  if [ ! -f "${deploy_values_path}" ]; then
+    echo "[pipery-argocd-cd] ERROR: deploy_values_path does not exist: ${deploy_values_path}" >&2
+    exit 1
+  fi
 fi
 
 workdir="$(mktemp -d)"
@@ -111,6 +123,14 @@ if [ -n "${INPUT_HELM_VALUES:-}" ]; then
   {
     printf "\n"
     printf "%s\n" "${INPUT_HELM_VALUES}"
+  } >> "${app_dir}/values.yaml"
+fi
+
+if [ -n "${deploy_values_path}" ]; then
+  {
+    printf "\n"
+    cat "${deploy_values_path}"
+    printf "\n"
   } >> "${app_dir}/values.yaml"
 fi
 
