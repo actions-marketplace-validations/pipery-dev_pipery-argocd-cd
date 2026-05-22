@@ -1,10 +1,10 @@
-# Release v1.0.2
+# Release v1.0.4
 
 Repository: `pipery-dev/pipery-argocd-cd`
 
 ## Deployment
 
-Reference this release as `pipery-dev/pipery-argocd-cd@v1.0.2`, `pipery-dev/pipery-argocd-cd@v1.0`, or `pipery-dev/pipery-argocd-cd@v1`.
+Reference this release as `pipery-dev/pipery-argocd-cd@v1.0.4`, `pipery-dev/pipery-argocd-cd@v1.0`, or `pipery-dev/pipery-argocd-cd@v1`.
 
 ## Changelog
 
@@ -15,6 +15,14 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - _Nothing yet._
+
+## [1.0.4]
+
+- _Nothing yet._
+
+## [1.0.3]
+
+- Added `deploy_values_path` to append deployment Helm values from a file when publishing GitOps updates.
 
 ## [1.0.2]
 

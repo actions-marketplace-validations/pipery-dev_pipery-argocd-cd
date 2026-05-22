@@ -7,7 +7,7 @@ CD pipeline for ArgoCD: update image tag → sync application → wait for Argo 
 - Owner: `pipery-dev`
 - Repository: `pipery-argocd-cd`
 - Marketplace category: `continuous-integration`
-- Current version: `1.0.3`
+- Current version: `1.0.4`
 
 ## Usage
 
@@ -37,6 +37,7 @@ jobs:
           skip_status_check: false
           log_file: pipery.jsonl
           publish_helm_chart_update: false
+          validate_helm_chart: false
           argocd_repository: 
           argocd_repository_branch: main
           argocd_repository_token: 
