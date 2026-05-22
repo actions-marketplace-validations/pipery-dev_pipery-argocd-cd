@@ -51,7 +51,7 @@ if [ "${image_repository}" = "ghcr.io/" ]; then
   exit 1
 fi
 
-if [ "${image_tag}" = '${{ github.sha }}' ] && [ -n "${GITHUB_SHA:-}" ]; then
+if [ "${image_tag}" = "\${{ github.sha }}" ] && [ -n "${GITHUB_SHA:-}" ]; then
   image_tag="${GITHUB_SHA}"
 fi
 

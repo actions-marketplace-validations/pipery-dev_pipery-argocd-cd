@@ -4,7 +4,6 @@ set -euo pipefail
 LOG="${INPUT_LOG_FILE:-pipery.jsonl}"
 IMAGE_NAME="${INPUT_IMAGE_NAME:-}"
 IMAGE_TAG="${INPUT_IMAGE_TAG:-latest}"
-REGISTRY="${INPUT_REGISTRY:-ghcr.io}"
 
 if [ -z "$IMAGE_NAME" ]; then
   printf '{"event":"pull","status":"skipped","reason":"no_image_name"}\n' >> "${LOG}"
