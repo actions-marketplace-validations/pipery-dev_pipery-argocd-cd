@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipery-fixture
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pipery-fixture
+  template:
+    metadata:
+      labels:
+        app: pipery-fixture
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/pipery-dev/fixture:latest
+          ports:
+            - containerPort: 8080

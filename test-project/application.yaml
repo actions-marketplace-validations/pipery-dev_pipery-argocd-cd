@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pipery-fixture
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pipery-dev/pipery-fixture.git
+    targetRevision: main
+    path: kustomize
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pipery-fixture
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

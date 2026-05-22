@@ -1,0 +1,28 @@
+name: mocked-deploy
+description: Validate ArgoCD CD update, sync, and status steps with a local CLI mock.
+source_path: test-project
+inputs:
+  project_path: test-project
+  argocd_server: argocd.example.test
+  argocd_app: pipery-fixture
+  argocd_token: fixture-token
+  image_name: ghcr.io/pipery-dev/fixture
+  image_tag: scenario
+  sync_timeout: "30"
+  prune: "true"
+  force: "true"
+  skip_update: "false"
+  skip_sync: "false"
+  skip_status_check: "false"
+expect:
+  log_path: pipery.jsonl
+  success_values: [success, passed, ok, succeeded]
+  required_fields:
+    - name: event
+      value: argocd_update
+    - name: event
+      value: argocd_sync
+    - name: event
+      value: argocd_status
+    - name: event
+      value: deploy
