@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pipery-dev/pipery-argocd-cd@v3
+      - uses: pipery-dev/pipery-argocd-cd@v1
         with:
           project_path: .
           config_file: .pipery/config.yaml
@@ -38,27 +38,16 @@ jobs:
           skip_sync: false
           skip_status_check: false
           log_file: pipery.jsonl
+          publish_helm_chart_update: false
+          argocd_repository: 
+          argocd_repository_branch: main
+          argocd_repository_token: 
+          app_name: 
+          app_namespace: default
+          chart_repo_url: 
+          chart_path: 
+          chart_target_revision: 
+          image_repository: 
+          commit_user_name: pipery-argocd-cd
+          commit_user_email: pipery-argocd-cd@users.noreply.github.com
 ```
-
-## Publish Helm chart updates to a GitOps repository
-
-Set `publish_helm_chart_update` to write an ArgoCD Application and image tag values override into a separate repository such as `pipery-dev/pipery-argocd`.
-
-```yaml
-- uses: pipery-dev/pipery-argocd-cd@main
-  with:
-    publish_helm_chart_update: "true"
-    argocd_repository: pipery-dev/pipery-argocd
-    argocd_repository_token: ${{ secrets.PIPERY_ARGOCD_TOKEN }}
-    app_name: pipery-deploy-bot
-    app_namespace: pipery
-    chart_path: charts/pipery-deploy-bot
-    chart_target_revision: ${{ github.ref_name }}
-    image_repository: ghcr.io/${{ github.repository }}
-    image_tag: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
-```
-
-The action updates:
-
-- `applications/<app_name>/application.yaml`
-- `applications/<app_name>/values.yaml`
