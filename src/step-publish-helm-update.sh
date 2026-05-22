@@ -107,6 +107,13 @@ image:
   tag: ${image_tag}
 EOF
 
+if [ -n "${INPUT_HELM_VALUES:-}" ]; then
+  {
+    printf "\n"
+    printf "%s\n" "${INPUT_HELM_VALUES}"
+  } >> "${app_dir}/values.yaml"
+fi
+
 cd "${workdir}/argocd"
 git config user.name "${INPUT_COMMIT_USER_NAME:-pipery-argocd-cd}"
 git config user.email "${INPUT_COMMIT_USER_EMAIL:-pipery-argocd-cd@users.noreply.github.com}"

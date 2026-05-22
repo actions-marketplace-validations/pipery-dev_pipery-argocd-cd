@@ -78,6 +78,7 @@ jobs:
 | `chart_path` | no | `` | Path to the Helm chart inside chart_repo_url. |
 | `chart_target_revision` | no | `` | Git revision ArgoCD should use for the chart. Defaults to github.ref_name. |
 | `image_repository` | no | `` | Container image repository to write into the values override. |
+| `helm_values` | no | `` | Additional Helm values YAML to append to the generated ArgoCD values override. |
 | `commit_user_name` | no | `pipery-argocd-cd` | Git user name for ArgoCD repository commits. |
 | `commit_user_email` | no | `pipery-argocd-cd@users.noreply.github.com` | Git user email for ArgoCD repository commits. |
 

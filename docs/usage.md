@@ -48,6 +48,7 @@ jobs:
           chart_path: 
           chart_target_revision: 
           image_repository: 
+          helm_values: 
           commit_user_name: pipery-argocd-cd
           commit_user_email: pipery-argocd-cd@users.noreply.github.com
 ```

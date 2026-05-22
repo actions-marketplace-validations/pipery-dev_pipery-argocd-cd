@@ -97,6 +97,10 @@ inputs:
     description: 'Container image repository to write into the values override.'
     required: false
     default: ''
+  helm_values:
+    description: 'Additional Helm values YAML to append to the generated ArgoCD values override.'
+    required: false
+    default: ''
   commit_user_name:
     description: 'Git user name for ArgoCD repository commits.'
     required: false
@@ -135,6 +139,7 @@ runs:
         INPUT_CHART_PATH: ${{ inputs.chart_path }}
         INPUT_CHART_TARGET_REVISION: ${{ inputs.chart_target_revision }}
         INPUT_IMAGE_REPOSITORY: ${{ inputs.image_repository }}
+        INPUT_HELM_VALUES: ${{ inputs.helm_values }}
         INPUT_COMMIT_USER_NAME: ${{ inputs.commit_user_name }}
         INPUT_COMMIT_USER_EMAIL: ${{ inputs.commit_user_email }}
       run: |

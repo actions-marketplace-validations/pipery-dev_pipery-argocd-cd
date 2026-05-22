@@ -161,6 +161,12 @@ required = false
 default = ""
 
 [[inputs]]
+name = "helm_values"
+description = "Additional Helm values YAML to append to the generated ArgoCD values override."
+required = false
+default = ""
+
+[[inputs]]
 name = "commit_user_name"
 description = "Git user name for ArgoCD repository commits."
 required = false
