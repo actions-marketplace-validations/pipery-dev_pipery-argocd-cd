@@ -69,6 +69,7 @@ jobs:
 | `skip_status_check` | no | `false` | Skip rollout status check. |
 | `log_file` | no | `pipery.jsonl` | Path to write the JSONL log file. |
 | `publish_helm_chart_update` | no | `false` | Publish an ArgoCD Application and values override to a GitOps repository. |
+| `validate_helm_chart` | no | `false` | Run Helm dependency update, lint, and template for chart_path. |
 | `argocd_repository` | no | `` | GitHub repository that stores ArgoCD applications, for example pipery-dev/pipery-argocd. |
 | `argocd_repository_branch` | no | `main` | Branch to update in the ArgoCD repository. |
 | `argocd_repository_token` | no | `` | Token with write access to the ArgoCD repository. |

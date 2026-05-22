@@ -107,6 +107,12 @@ required = false
 default = "false"
 
 [[inputs]]
+name = "validate_helm_chart"
+description = "Run Helm dependency update, lint, and template for chart_path."
+required = false
+default = "false"
+
+[[inputs]]
 name = "argocd_repository"
 description = "GitHub repository that stores ArgoCD applications, for example pipery-dev/pipery-argocd."
 required = false

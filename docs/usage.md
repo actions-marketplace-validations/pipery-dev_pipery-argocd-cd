@@ -39,6 +39,7 @@ jobs:
           skip_status_check: false
           log_file: pipery.jsonl
           publish_helm_chart_update: false
+          validate_helm_chart: false
           argocd_repository: 
           argocd_repository_branch: main
           argocd_repository_token: 

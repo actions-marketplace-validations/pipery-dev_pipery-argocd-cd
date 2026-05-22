@@ -61,6 +61,10 @@ inputs:
     description: 'Publish an ArgoCD Application and values override to a GitOps repository.'
     required: false
     default: 'false'
+  validate_helm_chart:
+    description: 'Run Helm dependency update, lint, and template for chart_path.'
+    required: false
+    default: 'false'
   argocd_repository:
     description: 'GitHub repository that stores ArgoCD applications, for example pipery-dev/pipery-argocd.'
     required: false
@@ -112,6 +116,18 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Setup Helm
+      if: ${{ inputs.validate_helm_chart == 'true' || inputs.publish_helm_chart_update == 'true' }}
+      uses: azure/setup-helm@v4
+    - name: Validate Helm chart
+      if: ${{ inputs.validate_helm_chart == 'true' || inputs.publish_helm_chart_update == 'true' }}
+      shell: bash
+      env:
+        INPUT_APP_NAME: ${{ inputs.app_name }}
+        INPUT_CHART_PATH: ${{ inputs.chart_path }}
+      run: |
+        set -euo pipefail
+        bash "$GITHUB_ACTION_PATH/src/step-helm-validate.sh"
     - id: main
       shell: bash
       env:
