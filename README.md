@@ -7,7 +7,7 @@ CD pipeline for ArgoCD: update image tag → sync application → wait for Argo 
 - Owner: `pipery-dev`
 - Repository: `pipery-argocd-cd`
 - Marketplace category: `continuous-integration`
-- Current version: `1.0.4`
+- Current version: `1.1.0`
 
 ## Usage
 
