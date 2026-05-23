@@ -120,18 +120,52 @@ inputs:
 runs:
   using: composite
   steps:
-    - id: main
+    - name: Setup Helm
+      if: ${{ inputs.validate_helm_chart == 'true' || inputs.publish_helm_chart_update == 'true' }}
+      uses: azure/setup-helm@v4
+    - name: Validate Helm chart
+      if: ${{ inputs.validate_helm_chart == 'true' || inputs.publish_helm_chart_update == 'true' }}
       shell: bash
+      env:
+        INPUT_APP_NAME: ${{ inputs.app_name }}
+        INPUT_CHART_PATH: ${{ inputs.chart_path }}
       run: |
         set -euo pipefail
-        project_path="${INPUT_PROJECT_PATH:-${PIPERY_TEST_PROJECT_PATH:-.}}"
-        log_path="${PIPERY_LOG_PATH:-pipery.jsonl}"
-        if [ ! -d "$project_path" ]; then
-          echo "Expected project path to exist: $project_path" >&2
-          exit 1
-        fi
-        printf '{"event":"build","status":"success","project_path":"%s"}\n' "$project_path" > "$log_path"
-        echo "Implement your action logic here for $project_path."
+        bash "$GITHUB_ACTION_PATH/src/step-helm-validate.sh"
+    - id: main
+      shell: bash
+      env:
+        INPUT_PROJECT_PATH: ${{ inputs.project_path }}
+        INPUT_CONFIG_FILE: ${{ inputs.config_file }}
+        INPUT_ARGOCD_SERVER: ${{ inputs.argocd_server }}
+        INPUT_ARGOCD_APP: ${{ inputs.argocd_app }}
+        INPUT_ARGOCD_TOKEN: ${{ inputs.argocd_token }}
+        INPUT_IMAGE_NAME: ${{ inputs.image_name }}
+        INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
+        INPUT_SYNC_TIMEOUT: ${{ inputs.sync_timeout }}
+        INPUT_PRUNE: ${{ inputs.prune }}
+        INPUT_FORCE: ${{ inputs.force }}
+        INPUT_SKIP_UPDATE: ${{ inputs.skip_update }}
+        INPUT_SKIP_SYNC: ${{ inputs.skip_sync }}
+        INPUT_SKIP_STATUS_CHECK: ${{ inputs.skip_status_check }}
+        INPUT_LOG_FILE: ${{ inputs.log_file }}
+        INPUT_PUBLISH_HELM_CHART_UPDATE: ${{ inputs.publish_helm_chart_update }}
+        INPUT_ARGOCD_REPOSITORY: ${{ inputs.argocd_repository }}
+        INPUT_ARGOCD_REPOSITORY_BRANCH: ${{ inputs.argocd_repository_branch }}
+        INPUT_ARGOCD_REPOSITORY_TOKEN: ${{ inputs.argocd_repository_token }}
+        INPUT_APP_NAME: ${{ inputs.app_name }}
+        INPUT_APP_NAMESPACE: ${{ inputs.app_namespace }}
+        INPUT_CHART_REPO_URL: ${{ inputs.chart_repo_url }}
+        INPUT_CHART_PATH: ${{ inputs.chart_path }}
+        INPUT_CHART_TARGET_REVISION: ${{ inputs.chart_target_revision }}
+        INPUT_IMAGE_REPOSITORY: ${{ inputs.image_repository }}
+        INPUT_HELM_VALUES: ${{ inputs.helm_values }}
+        INPUT_DEPLOY_VALUES_PATH: ${{ inputs.deploy_values_path }}
+        INPUT_COMMIT_USER_NAME: ${{ inputs.commit_user_name }}
+        INPUT_COMMIT_USER_EMAIL: ${{ inputs.commit_user_email }}
+      run: |
+        set -euo pipefail
+        "$GITHUB_ACTION_PATH/src/main.sh"
 branding:
   icon: package
   color: blue
